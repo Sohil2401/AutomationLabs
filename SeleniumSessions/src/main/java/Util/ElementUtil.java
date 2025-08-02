@@ -145,6 +145,35 @@ public class ElementUtil {
 		Actions act = new Actions(driver);
 		act.clickAndHold(getElement(sourceLocator)).moveToElement(getElement(targetLocator)).release().build().perform();
 	} 
+	
+	public void doActionsSendKeys(By locator, String value) {
+		act.moveToElement(getElement(locator)).click().sendKeys(value).build().perform();
+	}
+	
+	public void doActionsClick(By locator) {
+		act.moveToElement(getElement(locator)).click().perform();
+	}
+	
+	public void doSendKeysWithPause(By locator, String value) {
+		char charvalue[]= value.toCharArray();
+		for(char ch : charvalue) {
+			act.sendKeys(getElement(locator), String.valueOf(ch))
+				.pause(200)
+					.perform();
+		}
+	}
+	
+	public void doSendKeysWithPause(By locator, String value,int pauseTime) {
+		char charvalue[]= value.toCharArray();
+		for(char ch : charvalue) {
+			act.sendKeys(getElement(locator), String.valueOf(ch))
+				.pause(pauseTime)
+					.perform();
+		}
+	}
+	
+	
+
 
 
 }
